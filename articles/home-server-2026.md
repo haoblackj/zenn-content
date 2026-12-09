@@ -8,7 +8,7 @@ published: false
 
 <!-- TODO: 2026 年のアドベントカレンダーの名前とリンクを追記する -->
 <!-- textlint-disable -->
-この記事は、[『みすてむず いず みすきーしすてむず その2 Advent Calendar 2025』](https://adventar.org/calendars/11627)の 17 日目の記事です。
+この記事は、[『みすてむず いず みすきーしすてむず その2 Advent Calendar 2026』](https://adventar.org/calendars/11627)の 17 日目の記事です。
 <!-- textlint-enable -->
 
 # 概要
