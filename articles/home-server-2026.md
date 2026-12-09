@@ -22,6 +22,7 @@ published: false
 | NEC 製ノート PC | 1 | Core i7-2670QM | 8GB | 750GB HDD | 故障した M73 Tiny の代打 |
 | Dell 製中古ゲーミング PC | 1 | Core i7-7700 | 32GB | 256GB NVMe SSD + 2TB HDD | |
 | ローカル LLM 専用機 | 1 | Core i7-8086K | 64GB | 2TB NVMe SSD | 旧メインマシン。GPU は RTX 2070 (8GB) |
+| 現行メインマシン | 1 | Ryzen 7 9800X3D | 64GB | 2TB NVMe SSD x 2 + 4TB HDD | GPU は RTX 5060 Ti (16GB) |
 | Synology DS918+ | 1 | - | - | 4TB HDD x 4 (SHR) | |
 
 ネットワークは全台有線 LAN。
@@ -39,6 +40,8 @@ published: false
 - OpenWebUI (LLM チャットサービス)
 - Karakeep (ブックマーク管理)
 - Strata (ローカル LLM)
+- DeepSeek Harness (LLM ハーネス、現行メインマシン)
+- ComfyUI (画像生成、現行メインマシン)
 - Cloudflare Tunnel + Access (リバースプロキシ、Browser-based RDP)
 
 # 経緯
@@ -50,18 +53,18 @@ Strata で GPU と RAM を酷使するので、オーバーヘッドはないほ
 # 運用方針
 できるだけ手をかけず安定稼働。これしかありますまい。
 
-本職じゃなく、SLAもなく、誰からも金を取っていないサービスなので、LLM に投げっぱなし管理でいいかという気概を持つに至った。
+本職じゃなく、SLA もなく、誰からも金を取っていないサービスなので、LLM に投げっぱなし管理でいいかという気概を持つに至った。
 脆弱性対応を考えると、仕事でもないインフラの管理を真心こめた手作業では正直やっていられない。
 
 一応 Proxmox の操作ができる API トークンは時限式にするくらいの配慮はある。
-そのうちLLMに使わせる認証も、Teleportなりに移行しようかなと検討中。
+そのうち LLM に使わせる認証も、Teleport なりに移行しようかなと検討中。
 
 11 月くらいまでは Opus5.5 に委ねていたが、12 月現在はリソース最適化の因果も含ませつつ Gemini4 Neon に移管中。
 Claudish がウザかった……。
 
-ローカルLLM専用機にはStrataを突っ込んで、現行メインマシンにインストールしたDeepseek Harnessから叩いている。
-これもNeonに最適化をぶん投げたら、ネット環境が悪いところから繋ぐClaude Codeくらいの速度にはなった。
-ComfyUIを自由に触れるようにしているので、生成プロンプトよりLLMへのディレクションを深く考えるようになった。
+ローカル LLM 専用機には Strata を突っ込んで、現行メインマシンにインストールした DeepSeek Harness から叩いている。
+これも Neon に最適化をぶん投げたら、ネット環境が悪いところから繋ぐ Claude Code くらいの速度にはなった。
+ComfyUI を自由に触れるようにしているので、生成プロンプトより LLM へのディレクションを深く考えるようになった。
 
 監視は Uptime Kuma と DSM の Webhook で行い、異常があれば Power Automate 経由で Teams へ通知が飛ぶ。
 外部からのアクセスは Cloudflare Tunnel + Access のみに限定し、GitHub 認証を併用してセキュリティを確保。
@@ -77,7 +80,7 @@ Ceph もない Proxmox 程度なら素でもある程度見てくれるが、Doc
 Proxmox VE 8 はサポートが終わっているが、ハード面の問題で 9 への更新は停滞中。
 Synology DS918+の後継は DS925neo+に決めたが、まだ買っていない。もう 9 年も動かしているので、いろいろガタが来てそう。この前も電源アダプタがオシャカになったしな。
 
-あとRAMとっとと安くなってくれや。
+あと RAM とっとと安くなってくれや。
 
 # まとめ
-ロマンは楽しんでこそ
+ロマンは楽しんでこそ。
