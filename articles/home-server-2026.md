@@ -17,33 +17,15 @@ published: false
 
 # 構成
 ## ハードウェア
-ThinkCentre M73 Tiny (2 台)
-- CPU: Intel Core i3-4170T
-- RAM: 16GB (増設)
-- ストレージ: 128GB SSD / 512GB SSD
-- ネットワーク: 有線 LAN
+| 機器 | 台数 | CPU | RAM | ストレージ | 備考 |
+| --- | --- | --- | --- | --- | --- |
+| ThinkCentre M73 Tiny | 2 | Core i3-4170T | 16GB (増設) | 128GB SSD / 512GB SSD | |
+| NEC 製ノート PC | 1 | Core i7-2670QM | 8GB | 750GB HDD | 故障した M73 Tiny の代打 |
+| Dell 製中古ゲーミング PC | 1 | Core i7-7700 | 32GB | 256GB NVMe SSD + 2TB HDD | |
+| ローカル LLM 専用機 | 1 | Core i7-8086K | 64GB | 2TB NVMe SSD | 旧メインマシン。GPU は RTX 2070 (8GB) |
+| Synology DS918+ | 1 | - | - | 4TB HDD x 4 (SHR) | |
 
-NEC 製ノート PC (1 台、故障した M73 Tiny の代打)
-- CPU: Intel Core i7-2670QM
-- RAM: 8GB
-- ストレージ: 750GB HDD
-- ネットワーク: 有線 LAN
-
-Dell 製中古ゲーミング PC (1 台)
-- CPU: Intel Core i7-7700
-- RAM: 32GB
-- ストレージ: 256GB NVMe SSD + 2TB HDD
-- ネットワーク: 有線 LAN
-
-ローカル LLM 専用機 (旧メインマシン、1 台)
-- CPU: Intel Core i7-8086K
-- RAM: 64GB
-- GPU: NVIDIA GeForce RTX 2070 (8GB)
-- ストレージ: 2TB NVMe SSD
-- ネットワーク: 有線 LAN
-
-Synology DS918+ (1 台)
-- ストレージ: 4 x 4TB HDD (Synology Hybrid RAID)
+ネットワークは全台有線 LAN。
 
 ## ソフトウェア
 - OS: Proxmox VE 8.4
@@ -83,7 +65,7 @@ SoftEther VPN は廃止し、リモートデスクトップは Cloudflare Access
 # こだわりポイント
 LLM フレンドリーになるよう改築中。
 Ceph もない Proxmox 程度なら素でもある程度見てくれるが、Docker をホスティングしている VM の管理になると、過去の運用経緯もあり、まだまだグチャグチャといったところ。
-一度分析を走らせればある程度は運用も任せられるので、あとはどこまでスクリプトへの瓶詰めを突き詰められるかと、どこまでこちらの運用思想を妥協するかかなと。
+一度分析を走らせればある程度は運用も任せられるので、あとはどこまでスクリプトへの瓶詰めを突き詰められるかと、どこまでこちらの運用思想を妥協するか、かなと。
 
 # 今後の展望
 自宅サーバの運用は安定しているが、ハードウェアの老朽化が気になるところ。
