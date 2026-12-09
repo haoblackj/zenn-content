@@ -6,7 +6,6 @@ topics: ["自宅サーバ","Proxmox"]
 published: false
 ---
 
-<!-- TODO: 2026 年のアドベントカレンダーの名前とリンクを追記する -->
 <!-- textlint-disable -->
 この記事は、[『みすてむず いず みすきーしすてむず Advent Calendar 2026』](https://adventar.org/calendars/12786)の 17 日目の記事です。
 <!-- textlint-enable -->
