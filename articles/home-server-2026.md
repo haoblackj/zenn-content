@@ -69,6 +69,7 @@ ComfyUI を自由に触れるようにしているので、生成プロンプト
 監視は Uptime Kuma と DSM の Webhook で行い、異常があれば Power Automate 経由で Teams へ通知が飛ぶ。
 外部からのアクセスは Cloudflare Tunnel + Access のみに限定し、GitHub 認証を併用してセキュリティを確保。
 SoftEther VPN は廃止し、リモートデスクトップは Cloudflare Access の Browser-based RDP に移行した。
+トラベルルーターからオンラインに出ていける環境に限っては、Tailscale の Subnet Router 経由で直接 RDP することもある。
 
 # こだわりポイント
 LLM フレンドリーになるよう改築中。
