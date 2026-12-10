@@ -66,35 +66,32 @@ SoftEther VPN は RDP の遅延が大きく、更新も GUI 経由で手間だ�
 脆弱性対応を考えると、仕事でもないインフラの管理を真心こめた手作業は正直やっていられない。
 
 一応 Proxmox の操作ができる API トークンは時限式にするくらいの配慮はある。
- LLM に使わせるSSHの認証も、そのうち Teleport なりに移行しようかなと検討中。
+ LLM に使わせる SSH の認証も、そのうち Teleport なりに移行しようかなと検討中。
+
+https://goteleport.com/docs/get-started/deploy-community/
 
 11 月くらいまでは Opus5.5 に委ねていたが、12 月現在はリソース最適化の因果も含ませつつ Gemini4 Neon に移管中。
-Claudish がウザかった……。
+Claudish がウザかった……『効く』だの『台本(script の和語)』だの『配る』だの……ノイローゼになりそう。
+Neon に CLAUDE.md や Memory を相当いじってもらい、自分でも半ギレになりながらバサバサ修正したけど、これやっぱりモデルの傾向だな……となるに至った。
 
-<!-- 草案（指摘8）: 説明なしの固有名詞への補足案。【】は Hiro が埋める所。
-- Gemini4 Neon: 初出で「Gemini4 Neon（【一言説明】）」とする。後に出てくる「Neon」が同じものだと分かるように。
-- Claudish: 「Claudish（【何か】）がウザかった……。」のように何者かを一言。正体が分かれば冗談が伝わる。
-- Teleport: 「Teleport（サーバへのアクセスを証明書ベースでまとめて管理するツール）なりに」
-- Strata: 初出で「Strata（MoE のエキスパートを RAM に置いて、大きなモデルを少ない VRAM で動かすローカル LLM エンジン）」。リンクを貼るなら GitHub のリポジトリ。
-- DeepSeek Harness: 「DeepSeek Harness（【何か。例: CLI のコーディングエージェント】）」
--->
-
-<!-- 草案（指摘5）: 下の 3 行（Strata、DeepSeek Harness、ComfyUI）を独立した節にする案。
-運用方針の節から抜き、「こだわりポイント」の前あたりに置く。本文はそのまま。
-# ローカル LLM の使い道
-ローカル LLM 専用機には Strata を突っ込んで、（以下 3 行そのまま）
--->
 ローカル LLM 専用機には Strata を突っ込んで、現行メインマシンにインストールした DeepSeek Harness から叩いている。
-これも Neon に最適化をぶん投げたら、ネット環境が悪いところから繋ぐ Claude Code くらいの速度にはなった。
-ComfyUI を自由に触れるようにしているので、生成プロンプトより LLM へのディレクションを深く考えるようになった。
+
+https://github.com/Niko1221/Strata/blob/main/docs/lang/README.ja.md
+
+https://www.deepseek.com/en/harness/
+
+これも Neon に最適化をぶん投げたら、ひと昔前の Claude Code くらいの速度にはなった。
+最近は Qwen4-35B-A3 をいろいろ試している。ローカル LLM にしては賢い。
+ComfyUI に直接プロンプトを投げることは減り、Qwen へディレクションをする時間が増えた。
+
+やってみたければ、やかもちさんの下記記事のとおりに入れていけばいい。
+コメント欄にも有用な情報がある。必見。
+
+https://chimolog.co/strata-guide/
 
 監視は Uptime Kuma と DSM の Webhook で行い、異常があれば Power Automate 経由で Teams へ通知が飛ぶ。
-<!-- 草案（指摘4・認証）: 認証の説明が「こだわりポイント」と重なるので、こちらは入口だけ言う案。
+
 外部からのアクセスは Cloudflare Tunnel + Access のみに限定している。認証まわりは後述。
--->
-外部からのアクセスは Cloudflare Tunnel + Access のみに限定し、GitHub 認証を併用してセキュリティを確保。
-SoftEther VPN は廃止し、リモートデスクトップは Cloudflare Access の Browser-based RDP に移行した。
-トラベルルーターからオンラインに出ていける環境に限っては、Tailscale の Subnet Router 経由で直接 RDP することもある。
 
 # こだわりポイント
 <!-- 草案（指摘4・LLM 運用）: LLM への委任の話が運用方針と分かれているので、片方へ寄せる案。
