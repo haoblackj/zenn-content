@@ -13,22 +13,31 @@ published: false
 # 概要
 2026 年現在の自宅サーバ構成と運用方針についての紹介記事。
 去年との構成や運用の変化を、差分的につらつらと。
+今年の目玉は、運用を LLM に任せられる形への改築。
+
+# 去年からの変更点
+- ThinkCentre M73 Tiny が 1 台故障したので、当座として NEC 製ノート PC に入れ替えた
+- 旧メインマシンをローカル LLM 専用機にした (Proxmox VE には入れず、Strata を直接動かす)
+- 監視は Prometheus + Grafana をやめ、Uptime Kuma + DSM Webhook → Teams 通知へ移行した
+- SoftEther VPN を廃止し、リモートデスクトップは Cloudflare Access の Browser-based RDP に移行した
+- 外部アクセスの認証を M365 から GitHub に変えた
+- 運用の手間を LLM へ投げるようになった
 
 # 構成
 ## ハードウェア
-| 機器 | 台数 | CPU | RAM | ストレージ | 備考 |
-| --- | --- | --- | --- | --- | --- |
-| ThinkCentre M73 Tiny | 2 | Core i3-4170T | 16GB (増設) | 128GB SSD / 512GB SSD | |
-| NEC 製ノート PC | 1 | Core i7-2670QM | 8GB | 750GB HDD | 故障した M73 Tiny の代打 |
-| Dell 製中古ゲーミング PC | 1 | Core i7-7700 | 32GB | 256GB NVMe SSD + 2TB HDD | |
-| ローカル LLM 専用機 | 1 | Core i7-8086K | 64GB | 2TB NVMe SSD | 旧メインマシン。GPU は RTX 2070 (8GB) |
-| 現行メインマシン | 1 | Ryzen 7 9800X3D | 64GB | 2TB NVMe SSD x 2 + 4TB HDD | GPU は RTX 5060 Ti (16GB) |
-| Synology DS918+ | 1 | - | - | 4TB HDD x 4 (SHR) | |
+| 機器 | 役割 | 台数 | CPU | RAM | ストレージ | 備考 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ThinkCentre M73 Tiny | Proxmox VE ノード | 2 | Core i3-4170T | 16GB (増設) | 128GB SSD / 512GB SSD | |
+| NEC 製ノート PC | Proxmox VE ノード | 1 | Core i7-2670QM | 8GB | 750GB HDD | 故障した M73 Tiny の代打 |
+| Dell 製中古ゲーミング PC | Proxmox VE ノード (Docker 用 VM) | 1 | Core i7-7700 | 32GB | 256GB NVMe SSD + 2TB HDD | |
+| ローカル LLM 専用機 | Strata | 1 | Core i7-8086K | 64GB | 2TB NVMe SSD | 旧メインマシン。GPU は RTX 2070 (8GB) |
+| 現行メインマシン | DeepSeek Harness、ComfyUI | 1 | Ryzen 7 9800X3D | 64GB | 2TB NVMe SSD x 2 + 4TB HDD | GPU は RTX 5060 Ti (16GB) |
+| Synology DS918+ | ストレージ | 1 | - | - | 4TB HDD x 4 (SHR) | |
 
 ネットワークは全台有線 LAN。
 
 ## ソフトウェア
-- OS: Proxmox VE 8.4
+- Proxmox VE ノード: Proxmox VE 8.4
 - ローカル LLM 専用機: Ubuntu 24.04 + Strata
 
 ## サービス
@@ -43,6 +52,7 @@ published: false
 - DeepSeek Harness (LLM ハーネス、現行メインマシン)
 - ComfyUI (画像生成、現行メインマシン)
 - Cloudflare Tunnel + Access (リバースプロキシ、Browser-based RDP)
+- Tailscale (Subnet Router、トラベルルーター経由の RDP)
 
 # 経緯
 
