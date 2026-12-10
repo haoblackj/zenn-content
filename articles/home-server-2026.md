@@ -2,7 +2,7 @@
 title: "自宅サーバ2026"
 emoji: "🏠"
 type: "tech" # tech: 技術記事 / idea: アイデア
-topics: ["自宅サーバ","Proxmox"]
+topics: ["自宅サーバ","Proxmox","Cloudflare","localllm","AI"]
 published: false
 ---
 
