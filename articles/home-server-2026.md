@@ -13,6 +13,7 @@ published: false
 # 概要
 2026 年現在の自宅サーバ構成と運用方針についての紹介記事。
 今年のモットーは、いかに LLM 任せにするか。
+[去年の記事](https://zenn.dev/haoblackj/articles/home-server-2025)はこちら。
 
 # 去年からの変更点
 - ThinkCentre M73 Tiny が 1 台故障したので、当座として NEC 製ノート PC に入れ替えた
@@ -127,7 +128,7 @@ ComfyUI に直接プロンプトを投げることは減り、Qwen へディレ�
 
 https://chimolog.co/strata-guide/
 
-## 認証まわり
+## 外部認証まわり
 
 プライベートなサービスではあるが、一応 Proxmox の操作ができる API トークンは時限式にするくらいの配慮はある。
 LLM に使わせる SSH の認証も、そのうち Teleport なりに移行しようかなと検討中。
@@ -140,6 +141,13 @@ Browser-based RDP はさらに Windows 側の ID/PW 認証も求められるの�
 
 Cloudflare が単一障害点ですよねと言われたら「そうですね」だ。
 
+:::message
+Cloudflare 落ちたらインターネット大混乱で、自宅に乗り入れても何もできないだろ。pixiv も見られないだろ。もう会えないだろ。
+:::
+<!-- textlint-disable -->
+一応、Subnet Router を有効にした Tailscale を Proxmox 上の LXC として動かしているので、Cloudflare が落ちていても自宅に乗り込めはする。Tailscale が Cloudflare インフラから完全独立してるかどうかは知らない知ってても言えない。
+<!-- textlint-enable -->
+出先 PC に Tailscale が入れられなくても、トラベルルーターを持って歩いていればそこに接続すれば、気分はさながら拠点間 VPN だ。RDP も超低遅延でやりたい放題。素敵。
 
 # 反省点: バックアップが止まっていた
 前年に「とにかくバックアップだ！」と書いておきながら、その時点ですでに止まっていたものがあった。
