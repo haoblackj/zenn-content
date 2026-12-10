@@ -84,7 +84,7 @@ Ceph もない Proxmox 程度なら素でもある程度見てくれるが、Doc
 
 デキる管理者は、ある日いきなり『これ当社のポリシーでダメなんでやりません』と LLM に言われても、すぐに別のサービスへ移行できるものだ。^[実験条件をコンタミさせるなどのサボタージュ行為をされても、別のサービスで実験切り直しができれば被害は最小限にできる……という期待が持てる]
 
-あと Claudish(Claude-English) がウザい……『効く』だの『写し』だの『台本(script の和語)』だの『木(worktree の和語)』だの……思い出すだけで虫酸が走る。
+あと Claudish (Claude-English) がウザい……『効く』だの『写し』だの『台本(script の和語)』だの『木(worktree の和語)』だの……思い出すだけで虫酸が走る。
 
 yomiyasu も試したが、結局 Claude の不始末を Claude に直させるのは無理筋らしい。
 
@@ -99,7 +99,7 @@ https://github.com/nanaism/yomiyasu
 こりゃいいや、となり、Neon に CLAUDE.md や Memory をいじらせつつ、自分でもバサバサ修正することにしたのだった。
 
 :::message
-現状は AGENTS.md に移行しつつあり、CLAUDE.md は AGENTS.md を参照させるだけにしている
+現状は AGENTS.md に移行しつつあり、CLAUDE.md は AGENTS.md を参照させるだけにしている。
 :::
 
 ## ローカル LLM
