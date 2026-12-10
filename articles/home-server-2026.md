@@ -88,7 +88,7 @@ Neon に CLAUDE.md や Memory を相当いじってもらい、自分でも半�
 
 ローカル LLM 専用機には Strata を突っ込んで、現行メインマシンにインストールした DeepSeek Harness から叩いている。
 
-https://github.com/Niko1221/Strata/blob/main/docs/lang/README.ja.md
+https://github.com/Niko1221/Strata
 
 https://www.deepseek.com/en/harness/
 
