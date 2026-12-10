@@ -40,7 +40,7 @@ published: false
 - ローカル LLM 専用機: Ubuntu 24.04 + Strata
 
 ## サービス
-- Active Directory Domain Service (Windows Server 2022)
+- Active Directory Domain Service (Windows Server 2022) VM2台に分散
 - Dashy (ダッシュボード)
 - Uptime Kuma + DSM Webhook → Teams 通知 (監視)
 - Portainer (コンテナ管理)
