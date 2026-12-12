@@ -3,7 +3,8 @@ title: "自宅サーバ2026"
 emoji: "🏠"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["自宅サーバ","Proxmox","Cloudflare","localllm"]
-published: false
+published: true
+published_at: 2026-12-17 00:00
 ---
 
 <!-- textlint-disable -->
