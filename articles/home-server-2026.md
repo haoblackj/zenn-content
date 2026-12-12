@@ -222,3 +222,7 @@ Synology DS918+の後継は DS925neo+に決めたが、まだ買っていない�
 あと RAM とっとと安くなってくれや。
 
 # まとめ
+<!-- textlint-disable -->
+
+怠惰を求めて勤勉に行き着くか……
+<!-- textlint-enable -->
