@@ -19,12 +19,12 @@ published_at: 2026-12-17 00:00
 [去年の記事](https://zenn.dev/haoblackj/articles/home-server-2025)はこちら。
 
 # 去年からの変更点
-- ThinkCentre M73 Tiny が 1 台故障したので、当座として NEC 製ノート PC に入れ替えた
-- 旧メインマシンをローカル LLM 専用機にした (Proxmox VE には入れず、Strata を直接動かす)
-- 監視は Prometheus + Grafana をやめ、Uptime Kuma + DSM Webhook → Teams 通知へ移行した
+- 故障した ThinkCentre M73 Tiny 1 台を、NEC 製ノート PC(2011 年製)に入れ替えた
+- 旧メインマシンをローカル LLM 専用機にした
+- 監視を Uptime Kuma + DSM Webhook → Teams 通知へ移行した
 - SoftEther VPN を廃止し、リモートデスクトップは Cloudflare Access の Browser-based RDP に移行した
-- 外部アクセスの認証を M365 から GitHub に変えた
-- 運用の手間を LLM へ投げるようになった
+- 外部アクセスの IdP を M365 から GitHub に移行した
+- 運用の手間を LLM へ投げはじめた
 
 # 構成
 
