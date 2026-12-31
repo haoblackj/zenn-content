@@ -3,13 +3,6 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "generate": "exsc generate"
-  },
-  "exsc": {
-    "generate": "zenn new:article --slug \"$(date +%Y%m%d)-{1}\""
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/haoblackj/zenn-content.git"
@@ -22,7 +15,6 @@
   },
   "homepage": "https://github.com/haoblackj/zenn-content#readme",
   "dependencies": {
-    "exsc": "gist:cc7ad5bc1a8417b57accb254f31be6a1",
     "zenn-cli": "^0.5.20"
   },
   "devDependencies": {
